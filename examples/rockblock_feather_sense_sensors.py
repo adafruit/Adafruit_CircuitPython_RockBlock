@@ -7,9 +7,9 @@ import time
 import adafruit_apds9960.apds9960
 import adafruit_bmp280
 import adafruit_lis3mdl
-import adafruit_lsm6ds
 import adafruit_sht31d
 import board
+from adafruit_lsm6ds.lsm6ds33 import LSM6DS33
 
 import adafruit_rockblock
 
@@ -22,7 +22,7 @@ i2c = board.I2C()  # uses board.SCL and board.SDA
 # i2c = board.STEMMA_I2C()  # For using the built-in STEMMA QT connector on a microcontroller
 
 # all the sensors
-accelo = adafruit_lsm6ds.LSM6DS33(i2c)
+accelo = LSM6DS33(i2c)
 magno = adafruit_lis3mdl.LIS3MDL(i2c)
 prox = adafruit_apds9960.apds9960.APDS9960(i2c)
 sht = adafruit_sht31d.SHT31D(i2c)
